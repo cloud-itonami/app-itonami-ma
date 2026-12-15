@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-ma
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mamatchingstage.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-ma")
+  (:iri-base "https://itonami.cloud/ns/ma-matching-stage#")
+
+  (class :ma-matching-stage/DealRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:ma-matching-stage/DomainGovernedArtifact])
+    (:primary-key :ma-matching-stage/entityId)
+    (:required [:ma-matching-stage/entityId :ma-matching-stage/dealName :ma-matching-stage/currentStage :ma-matching-stage/dealValueUsd :ma-matching-stage/isLocked :ma-matching-stage/lastModifiedAt])
+    (:invariant "A MatchProposal cannot have a governorVerdict of 'approved' unless every linked GovernorRule with isUnoverridable=true has been evaluated.")
+    (:meaning "Enforces that all seven un-overridable governor rules are evaluated before any match proposal verdict is recorded."))
+
+  (class :ma-matching-stage/BuyerProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:ma-matching-stage/DomainGovernedArtifact])
+    (:primary-key :ma-matching-stage/entityId)
+    (:required [:ma-matching-stage/entityId :ma-matching-stage/buyerName :ma-matching-stage/acquisitionCriteria :ma-matching-stage/appetiteScore :ma-matching-stage/isEligible :ma-matching-stage/registeredAt])
+    (:invariant "A RolloutGate with gateStatus='open' must have approvalThreshold <= matchScore of every MatchProposal released through it.")
+    (:meaning "Guarantees that no match proposal is released downstream unless the associated rollout gate is open and the proposal's matchScore meets the"))
+
+  (class :ma-matching-stage/SellerProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:ma-matching-stage/DomainGovernedArtifact])
+    (:primary-key :ma-matching-stage/entityId)
+    (:required [:ma-matching-stage/entityId :ma-matching-stage/sellerName :ma-matching-stage/listingParameters :ma-matching-stage/valuationRangeLow :ma-matching-stage/valuationRangeHigh :ma-matching-stage/isListed])
+    (:invariant "A MatchProposal's proposedBuyerId must reference a BuyerProfile with isEligible=true, and its proposedSellerId must reference a SellerProfil")
+    (:meaning "Prevents ineligible or unlisted parties from appearing in any match proposal."))
+
+  (class :ma-matching-stage/MatchProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:ma-matching-stage/DomainGovernedArtifact])
+    (:primary-key :ma-matching-stage/entityId)
+    (:required [:ma-matching-stage/entityId :ma-matching-stage/proposedBuyerId :ma-matching-stage/proposedSellerId :ma-matching-stage/matchScore :ma-matching-stage/governorVerdict :ma-matching-stage/proposedAt])
+    (:invariant "A DealRecord with isLocked=true must not have any new MatchProposals created against it.")
+    (:meaning "Protects deal records from mutation once they have entered a locked state."))
+
+  (class :ma-matching-stage/GovernorRule
+    (:extends [:kotoba/Resource])
+    (:implements [:ma-matching-stage/DomainGovernedArtifact])
+    (:primary-key :ma-matching-stage/entityId)
+    (:required [:ma-matching-stage/entityId :ma-matching-stage/ruleCode :ma-matching-stage/ruleDescription :ma-matching-stage/isUnoverridable :ma-matching-stage/enforcementOrder])
+    (:invariant "For any set of GovernorRules linked to a MatchProposal, evaluation must proceed in ascending order of enforcementOrder.")
+    (:meaning "Ensures governor rules are evaluated in their defined priority order."))
+
+  (class :ma-matching-stage/RolloutGate
+    (:extends [:kotoba/Resource])
+    (:implements [:ma-matching-stage/DomainGovernedArtifact])
+    (:primary-key :ma-matching-stage/entityId)
+    (:required [:ma-matching-stage/entityId :ma-matching-stage/gateName :ma-matching-stage/gateStatus :ma-matching-stage/approvalThreshold :ma-matching-stage/isBypassable :ma-matching-stage/lastEvaluatedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A staged rollout gate controlling whether matching results are released to downstream stages."))
+
+  (relation :ma-matching-stage/dealHasBuyer
+    (:from :ma-matching-stage/DealRecord)
+    (:to :ma-matching-stage/BuyerProfile)
+    (:foreign-key :ma-matching-stage/entityId))
+
+  (relation :ma-matching-stage/dealHasSeller
+    (:from :ma-matching-stage/DealRecord)
+    (:to :ma-matching-stage/SellerProfile)
+    (:foreign-key :ma-matching-stage/entityId))
+
+  (relation :ma-matching-stage/proposalPairsBuyerToSeller
+    (:from :ma-matching-stage/MatchProposal)
+    (:to :ma-matching-stage/BuyerProfile)
+    (:foreign-key :ma-matching-stage/entityId))
+
+  (relation :ma-matching-stage/proposalPairsSellerToBuyer
+    (:from :ma-matching-stage/MatchProposal)
+    (:to :ma-matching-stage/SellerProfile)
+    (:foreign-key :ma-matching-stage/entityId))
+
+  (relation :ma-matching-stage/proposalEvaluatedByRule
+    (:from :ma-matching-stage/MatchProposal)
+    (:to :ma-matching-stage/GovernorRule)
+    (:foreign-key :ma-matching-stage/entityId))
+
+  (action :ma-matching-stage/propose-match
+    (:target :ma-matching-stage/MatchProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new match proposal pairing a buyer and seller within a deal, triggering governor evaluation."))
+
+  (action :ma-matching-stage/approve-governor-verdict
+    (:target :ma-matching-stage/MatchProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the governor's approval of a match proposal after all seven un-overridable rules have been evaluated."))
+
+  (action :ma-matching-stage/reject-governor-verdict
+    (:target :ma-matching-stage/MatchProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the governor's rejection of a match proposal when any un-overridable rule is violated."))
+
+  (action :ma-matching-stage/open-rollout-gate
+    (:target :ma-matching-stage/RolloutGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a rollout gate from closed to open, releasing approved match proposals to downstream stages."))
+
+  (action :ma-matching-stage/register-buyer-profile
+    (:target :ma-matching-stage/BuyerProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new buyer entity with acquisition criteria and eligibility flags for the matching stage."))
+
+  (action :ma-matching-stage/update-deal-stage
+    (:target :ma-matching-stage/DealRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances or updates the current pipeline stage for a deal record."))
+
+)
