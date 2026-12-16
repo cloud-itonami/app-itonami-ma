@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveGovernorVerdict {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidenceScore: {
+      displayName: 'ConfidenceScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,14 +56,14 @@ export namespace approveGovernorVerdict {
     governorVerdict: {
       displayName: 'GovernorVerdict';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
-    matchScore: {
-      displayName: 'MatchScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     proposedAt: {
       displayName: 'ProposedAt';
@@ -59,16 +71,16 @@ export namespace approveGovernorVerdict {
       nullable: true;
       type: 'timestamp';
     };
-    proposedBuyerId: {
-      displayName: 'ProposedBuyerId';
+    proposedDealValue: {
+      displayName: 'ProposedDealValue';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
-    proposedSellerId: {
-      displayName: 'ProposedSellerId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +98,13 @@ export namespace approveGovernorVerdict {
   };
 
   /**
-   * Records the governor's approval of a match proposal after all seven un-overridable rules have been evaluated.
+   * Records an APPROVED governor verdict on a match proposal after rule evaluation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +115,15 @@ export namespace approveGovernorVerdict {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorVerdict?: ActionParam.PrimitiveType<'string'> | null;
+    readonly governorVerdict: ActionParam.PrimitiveType<'string'>;
 
-    readonly matchScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly proposedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly proposedBuyerId: ActionParam.PrimitiveType<'string'>;
+    readonly proposedDealValue: ActionParam.PrimitiveType<'double'>;
 
-    readonly proposedSellerId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace approveGovernorVerdict {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the governor's approval of a match proposal after all seven un-overridable rules have been evaluated.
+     * Records an APPROVED governor verdict on a match proposal after rule evaluation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveGovernorVerdict.Params,
@@ -132,29 +148,31 @@ export namespace approveGovernorVerdict {
 }
 
 /**
- * Records the governor's approval of a match proposal after all seven un-overridable rules have been evaluated.
+ * Records an APPROVED governor verdict on a match proposal after rule evaluation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorVerdict]
- * @param {ActionParam.PrimitiveType<"double">} matchScore
+ * @param {ActionParam.PrimitiveType<"string">} governorVerdict
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [proposedAt]
- * @param {ActionParam.PrimitiveType<"string">} proposedBuyerId
- * @param {ActionParam.PrimitiveType<"string">} proposedSellerId
+ * @param {ActionParam.PrimitiveType<"double">} proposedDealValue
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveGovernorVerdict extends ActionDefinition<approveGovernorVerdict.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveGovernorVerdict';
-    description: "Records the governor's approval of a match proposal after all seven un-overridable rules have been evaluated.";
+    description: 'Records an APPROVED governor verdict on a match proposal after rule evaluation.';
     displayName: 'Approve Governor Verdict';
     modifiedEntities: {
       MatchProposal: {

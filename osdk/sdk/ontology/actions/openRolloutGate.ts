@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openRolloutGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalThreshold: {
-      displayName: 'ApprovalThreshold';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    closedAt: {
+      displayName: 'ClosedAt';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,14 +47,8 @@ export namespace openRolloutGate {
       nullable: false;
       type: 'string';
     };
-    gateName: {
-      displayName: 'GateName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateStatus: {
-      displayName: 'GateStatus';
+    gateStage: {
+      displayName: 'GateStage';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +59,23 @@ export namespace openRolloutGate {
       nullable: false;
       type: 'string';
     };
-    isBypassable: {
-      displayName: 'IsBypassable';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
+    openedAt: {
+      displayName: 'OpenedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +92,12 @@ export namespace openRolloutGate {
   };
 
   /**
-   * Transitions a rollout gate from closed to open, releasing approved match proposals to downstream stages.
+   * Opens a rollout gate at the specified stage to allow match proposals to proceed.
    */
   export interface Params {
-    readonly approvalThreshold: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly closedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +107,15 @@ export namespace openRolloutGate {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateName: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateStatus: ActionParam.PrimitiveType<'string'>;
+    readonly gateStage: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBypassable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly openedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace openRolloutGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a rollout gate from closed to open, releasing approved match proposals to downstream stages.
+     * Opens a rollout gate at the specified stage to allow match proposals to proceed.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openRolloutGate.Params,
@@ -132,29 +140,30 @@ export namespace openRolloutGate {
 }
 
 /**
- * Transitions a rollout gate from closed to open, releasing approved match proposals to downstream stages.
+ * Opens a rollout gate at the specified stage to allow match proposals to proceed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} approvalThreshold
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} closedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateName
- * @param {ActionParam.PrimitiveType<"string">} gateStatus
+ * @param {ActionParam.PrimitiveType<"string">} gateStage
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isBypassable]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} openedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface openRolloutGate extends ActionDefinition<openRolloutGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openRolloutGate';
-    description: 'Transitions a rollout gate from closed to open, releasing approved match proposals to downstream stages.';
+    description: 'Opens a rollout gate at the specified stage to allow match proposals to proceed.';
     displayName: 'Open Rollout Gate';
     modifiedEntities: {
       RolloutGate: {

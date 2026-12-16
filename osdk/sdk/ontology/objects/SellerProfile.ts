@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DealRecord } from './DealRecord.js';
 import type { MatchProposal } from './MatchProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +17,57 @@ import type {
 
 export namespace SellerProfile {
   export type PropertyKeys =
+    | 'askingPrice'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'disclosureLevel'
+    | 'ebitdaMultiple'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isListed'
-    | 'listingParameters'
-    | 'sellerName'
+    | 'listedAt'
+    | 'ontologyVerificationState'
+    | 'organizationName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'valuationRangeHigh'
-    | 'valuationRangeLow';
+    | 'validationDigest';
 
   export interface Links {
-    readonly deals: $SingleLinkAccessor<DealRecord>;
-    readonly sellerProfiles: $SingleLinkAccessor<MatchProposal>;
+    readonly proposedMatches: MatchProposal.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'AskingPrice'
+     */
+    readonly askingPrice: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisclosureLevel'
+     */
+    readonly disclosureLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EbitdaMultiple'
+     */
+    readonly ebitdaMultiple: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -70,21 +95,27 @@ export namespace SellerProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsListed'
+     *   display name: 'ListedAt'
      */
-    readonly isListed: $PropType['boolean'] | undefined;
+    readonly listedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ListingParameters'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly listingParameters: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SellerName'
+     *   display name: 'OrganizationName'
      */
-    readonly sellerName: $PropType['string'] | undefined;
+    readonly organizationName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,18 +128,6 @@ export namespace SellerProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValuationRangeHigh'
-     */
-    readonly valuationRangeHigh: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValuationRangeLow'
-     */
-    readonly valuationRangeLow: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +158,7 @@ export interface SellerProfile extends $ObjectTypeDefinition {
     strictProps: SellerProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SellerProfile';
-    description: 'A registered seller entity with listing parameters, valuation range, and disclosure constraints.';
+    description: 'A registered seller entity with business metrics, asking price, and disclosure constraints.';
     displayName: 'Seller Profile';
     icon: {
       type: 'blueprint';
@@ -148,14 +167,13 @@ export interface SellerProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deals: $ObjectMetadata.Link<DealRecord, false>;
-      sellerProfiles: $ObjectMetadata.Link<MatchProposal, false>;
+      proposedMatches: $ObjectMetadata.Link<MatchProposal, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +182,33 @@ export interface SellerProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'AskingPrice'
+       */
+      askingPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisclosureLevel'
+       */
+      disclosureLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EbitdaMultiple'
+       */
+      ebitdaMultiple: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,21 +236,27 @@ export interface SellerProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsListed'
+       *   display name: 'ListedAt'
        */
-      isListed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      listedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ListingParameters'
+       *   display name: 'OntologyVerificationState'
        */
-      listingParameters: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SellerName'
+       *   display name: 'OrganizationName'
        */
-      sellerName: $PropertyDef<'string', 'nullable', 'single'>;
+      organizationName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,18 +269,6 @@ export interface SellerProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValuationRangeHigh'
-       */
-      valuationRangeHigh: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValuationRangeLow'
-       */
-      valuationRangeLow: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.SellerProfile';
     status: 'ACTIVE';

@@ -11,22 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerBuyerProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acquisitionCriteria: {
-      displayName: 'AcquisitionCriteria';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    appetiteScore: {
-      displayName: 'AppetiteScore';
+    budgetCeiling: {
+      displayName: 'BudgetCeiling';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    buyerName: {
-      displayName: 'BuyerName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -65,11 +59,35 @@ export namespace registerBuyerProfile {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    organizationName: {
+      displayName: 'OrganizationName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     registeredAt: {
       displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetSector: {
+      displayName: 'TargetSector';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,12 @@ export namespace registerBuyerProfile {
   };
 
   /**
-   * Registers a new buyer entity with acquisition criteria and eligibility flags for the matching stage.
+   * Creates a new buyer profile with eligibility screening and budget constraints.
    */
   export interface Params {
-    readonly acquisitionCriteria: ActionParam.PrimitiveType<'string'>;
+    readonly budgetCeiling: ActionParam.PrimitiveType<'double'>;
 
-    readonly appetiteScore: ActionParam.PrimitiveType<'double'>;
-
-    readonly buyerName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,7 +123,15 @@ export namespace registerBuyerProfile {
 
     readonly isEligible?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly organizationName: ActionParam.PrimitiveType<'string'>;
+
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetSector: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerBuyerProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new buyer entity with acquisition criteria and eligibility flags for the matching stage.
+     * Creates a new buyer profile with eligibility screening and budget constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerBuyerProfile.Params,
@@ -132,29 +156,32 @@ export namespace registerBuyerProfile {
 }
 
 /**
- * Registers a new buyer entity with acquisition criteria and eligibility flags for the matching stage.
+ * Creates a new buyer profile with eligibility screening and budget constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} acquisitionCriteria
- * @param {ActionParam.PrimitiveType<"double">} appetiteScore
- * @param {ActionParam.PrimitiveType<"string">} buyerName
+ * @param {ActionParam.PrimitiveType<"double">} budgetCeiling
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isEligible]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} organizationName
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetSector
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerBuyerProfile extends ActionDefinition<registerBuyerProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerBuyerProfile';
-    description: 'Registers a new buyer entity with acquisition criteria and eligibility flags for the matching stage.';
+    description: 'Creates a new buyer profile with eligibility screening and budget constraints.';
     displayName: 'Register Buyer Profile';
     modifiedEntities: {
       BuyerProfile: {

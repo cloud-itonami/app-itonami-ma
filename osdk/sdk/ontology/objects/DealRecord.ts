@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BuyerProfile } from './BuyerProfile.js';
-import type { SellerProfile } from './SellerProfile.js';
+import type { MatchProposal } from './MatchProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,33 @@ import type {
 
 export namespace DealRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentStage'
-    | 'dealName'
-    | 'dealValueUsd'
+    | 'dealStage'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'finalDealValue'
     | 'governanceStatus'
-    | 'isLocked'
-    | 'lastModifiedAt'
+    | 'isClosed'
+    | 'lastStageChangeAt'
+    | 'ontologyVerificationState'
+    | 'openedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly buyerProfiles: BuyerProfile.ObjectSet;
-    readonly sellerProfiles: SellerProfile.ObjectSet;
+    readonly sourceProposal: $SingleLinkAccessor<MatchProposal>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +53,9 @@ export namespace DealRecord {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentStage'
+     *   display name: 'DealStage'
      */
-    readonly currentStage: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DealName'
-     */
-    readonly dealName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DealValueUsd'
-     */
-    readonly dealValueUsd: $PropType['double'] | undefined;
+    readonly dealStage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +77,45 @@ export namespace DealRecord {
     /**
      *   property status: active
      *
+     *   display name: 'FinalDealValue'
+     */
+    readonly finalDealValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsLocked'
+     *   display name: 'IsClosed'
      */
-    readonly isLocked: $PropType['boolean'] | undefined;
+    readonly isClosed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'LastStageChangeAt'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly lastStageChangeAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OpenedAt'
+     */
+    readonly openedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface DealRecord extends $ObjectTypeDefinition {
     strictProps: DealRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DealRecord';
-    description: 'A single M&A deal flowing through the pipeline, carrying the buyer and seller profiles and current stage status.';
+    description: 'An active or completed M&A deal record tracking the lifecycle from proposal through closing.';
     displayName: 'Deal Record';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface DealRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      buyerProfiles: $ObjectMetadata.Link<BuyerProfile, true>;
-      sellerProfiles: $ObjectMetadata.Link<SellerProfile, true>;
+      sourceProposal: $ObjectMetadata.Link<MatchProposal, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +194,9 @@ export interface DealRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentStage'
+       *   display name: 'DealStage'
        */
-      currentStage: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DealName'
-       */
-      dealName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DealValueUsd'
-       */
-      dealValueUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      dealStage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +218,45 @@ export interface DealRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FinalDealValue'
+       */
+      finalDealValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsLocked'
+       *   display name: 'IsClosed'
        */
-      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'LastStageChangeAt'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastStageChangeAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OpenedAt'
+       */
+      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

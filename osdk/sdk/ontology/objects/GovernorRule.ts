@@ -17,23 +17,33 @@ import type {
 
 export namespace GovernorRule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcementOrder'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isUnoverridable'
+    | 'isEnforced'
+    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
+    | 'overridable'
+    | 'repositoryAnchorId'
     | 'ruleCode'
     | 'ruleDescription'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proposals: $SingleLinkAccessor<MatchProposal>;
+    readonly evaluatedProposals: MatchProposal.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,12 +56,6 @@ export namespace GovernorRule {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnforcementOrder'
-     */
-    readonly enforcementOrder: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +77,33 @@ export namespace GovernorRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsUnoverridable'
+     *   display name: 'IsEnforced'
      */
-    readonly isUnoverridable: $PropType['boolean'] | undefined;
+    readonly isEnforced: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastEvaluatedAt'
+     */
+    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Overridable'
+     */
+    readonly overridable: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface GovernorRule extends $ObjectTypeDefinition {
     strictProps: GovernorRule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovernorRule';
-    description: 'One of the seven un-overridable rules enforced by the independent governor during matching.';
+    description: 'An independent, un-overridable rule enforced by the matching governor to ensure compliance and fairness.';
     displayName: 'Governor Rule';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface GovernorRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposals: $ObjectMetadata.Link<MatchProposal, false>;
+      evaluatedProposals: $ObjectMetadata.Link<MatchProposal, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,12 +197,6 @@ export interface GovernorRule extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnforcementOrder'
-       */
-      enforcementOrder: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +218,33 @@ export interface GovernorRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsUnoverridable'
+       *   display name: 'IsEnforced'
        */
-      isUnoverridable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastEvaluatedAt'
+       */
+      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Overridable'
+       */
+      overridable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-ma
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.mamatchingstage.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-ma")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "FORKED_FROM.md")
+    (:md/role :doc)
+    (:md/bytes 601)
+    (:md/sha256 "c0f9ade043150e537c70f9f18a10b3ad0288185989bc262499edd116d6245893"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 10018)
+    (:md/sha256 "7ba884b5f34a1c2c5ee8488978605971e009acb571340144d75bff37835a5129"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-what-this-repository-actually-contains.md")
+    (:md/role :adr)
+    (:md/bytes 8975)
+    (:md/sha256 "5bb243debf124049503cccda18e80edbdfbfd39ec07fd3dd707d92c8d5a606d5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adr/0002-a-runtime-for-the-matching-stage.md")
+    (:md/role :adr)
+    (:md/bytes 11936)
+    (:md/sha256 "0b30053fe12c677a4b16139f41b82919e91863ef687ab84a4ea091e9de4b40f5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 11898)
+    (:md/sha256 "18fcbe5a09b0f7f9ce72ce59f8e80d191ad524c9625885011476db7a9f5567a2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "reports/fundmanager-mcp-readiness.md")
+    (:md/role :doc)
+    (:md/bytes 2407)
+    (:md/sha256 "b6742be94dbdda80aa2d1261456d205485551e44e0d6abdf28ab2fd501d9ebc9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "test/README.md")
+    (:md/role :readme)
+    (:md/bytes 1983)
+    (:md/sha256 "6e29dc70f44e8c26156cb41047227a6cd73da44a920ba8afcb7fef2fe4ae491e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "ui/ma-fund-management-ui-spec.md")
+    (:md/role :spec)
+    (:md/bytes 1929)
+    (:md/sha256 "1dfe317c38f9ccb68678b4b9edf4f55ed3f17e5bbb37b6594c78a1db9d0b0594"))
+
+)
