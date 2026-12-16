@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { MatchProposal } from './MatchProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +17,37 @@ import type {
 
 export namespace RolloutGate {
   export type PropertyKeys =
-    | 'approvalThreshold'
+    | 'canonicalTargetId'
+    | 'closedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gateName'
-    | 'gateStatus'
+    | 'gateStage'
     | 'governanceStatus'
-    | 'isBypassable'
-    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
+    | 'openedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly controlledProposals: MatchProposal.ObjectSet;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalThreshold'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalThreshold: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosedAt'
+     */
+    readonly closedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +75,9 @@ export namespace RolloutGate {
     /**
      *   property status: active
      *
-     *   display name: 'GateName'
+     *   display name: 'GateStage'
      */
-    readonly gateName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateStatus'
-     */
-    readonly gateStatus: $PropType['string'] | undefined;
+    readonly gateStage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +87,21 @@ export namespace RolloutGate {
     /**
      *   property status: active
      *
-     *   display name: 'IsBypassable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isBypassable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'OpenedAt'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly openedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +144,7 @@ export interface RolloutGate extends $ObjectTypeDefinition {
     strictProps: RolloutGate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RolloutGate';
-    description: 'A staged rollout gate controlling whether matching results are released to downstream stages.';
+    description: 'A staged rollout gate controlling the progression of match proposals from validation to execution.';
     displayName: 'Rollout Gate';
     icon: {
       type: 'blueprint';
@@ -143,12 +153,14 @@ export interface RolloutGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      controlledProposals: $ObjectMetadata.Link<MatchProposal, true>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -156,9 +168,15 @@ export interface RolloutGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalThreshold'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosedAt'
+       */
+      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +204,9 @@ export interface RolloutGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateName'
+       *   display name: 'GateStage'
        */
-      gateName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateStatus'
-       */
-      gateStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      gateStage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +216,21 @@ export interface RolloutGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBypassable'
+       *   display name: 'OntologyVerificationState'
        */
-      isBypassable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'OpenedAt'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-governor-verdict": {
       "apiName": "approve-governor-verdict",
-      "description": "Records the governor's approval of a match proposal after all seven un-overridable rules have been evaluated.",
+      "description": "Records an APPROVED governor verdict on a match proposal after rule evaluation.",
       "displayName": "Approve Governor Verdict",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -106,16 +124,16 @@
           },
           "description": "",
           "displayName": "GovernorVerdict",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "matchScore": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MatchScore",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "proposedAt": {
@@ -127,22 +145,22 @@
           "required": false,
           "typeClasses": []
         },
-        "proposedBuyerId": {
+        "proposedDealValue": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ProposedBuyerId",
+          "displayName": "ProposedDealValue",
           "required": true,
           "typeClasses": []
         },
-        "proposedSellerId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposedSellerId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "open-rollout-gate": {
       "apiName": "open-rollout-gate",
-      "description": "Transitions a rollout gate from closed to open, releasing approved match proposals to downstream stages.",
+      "description": "Opens a rollout gate at the specified stage to allow match proposals to proceed.",
       "displayName": "Open Rollout Gate",
       "operations": [
         {
@@ -178,12 +196,21 @@
         }
       ],
       "parameters": {
-        "approvalThreshold": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ApprovalThreshold",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ClosedAt",
           "required": true,
           "typeClasses": []
         },
@@ -241,21 +268,12 @@
             }
           }
         },
-        "gateName": {
+        "gateStage": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GateName",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateStatus",
+          "displayName": "GateStage",
           "required": true,
           "typeClasses": []
         },
@@ -294,21 +312,30 @@
             }
           }
         },
-        "isBypassable": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsBypassable",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastEvaluatedAt": {
+        "openedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastEvaluatedAt",
+          "displayName": "OpenedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +363,7 @@
     },
     "propose-match": {
       "apiName": "propose-match",
-      "description": "Creates a new match proposal pairing a buyer and seller within a deal, triggering governor evaluation.",
+      "description": "Generates a match proposal pairing a buyer and seller with a confidence score.",
       "displayName": "Propose Match",
       "operations": [
         {
@@ -345,6 +372,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -440,16 +485,16 @@
           },
           "description": "",
           "displayName": "GovernorVerdict",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "matchScore": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MatchScore",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "proposedAt": {
@@ -461,22 +506,22 @@
           "required": false,
           "typeClasses": []
         },
-        "proposedBuyerId": {
+        "proposedDealValue": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ProposedBuyerId",
+          "displayName": "ProposedDealValue",
           "required": true,
           "typeClasses": []
         },
-        "proposedSellerId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposedSellerId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +548,7 @@
     },
     "register-buyer-profile": {
       "apiName": "register-buyer-profile",
-      "description": "Registers a new buyer entity with acquisition criteria and eligibility flags for the matching stage.",
+      "description": "Creates a new buyer profile with eligibility screening and budget constraints.",
       "displayName": "Register Buyer Profile",
       "operations": [
         {
@@ -512,31 +557,22 @@
         }
       ],
       "parameters": {
-        "acquisitionCriteria": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AcquisitionCriteria",
-          "required": true,
-          "typeClasses": []
-        },
-        "appetiteScore": {
+        "budgetCeiling": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "AppetiteScore",
+          "displayName": "BudgetCeiling",
           "required": true,
           "typeClasses": []
         },
-        "buyerName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BuyerName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -637,6 +673,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "organizationName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrganizationName",
+          "required": true,
+          "typeClasses": []
+        },
         "registeredAt": {
           "dataType": {
             "type": "timestamp"
@@ -644,6 +698,24 @@
           "description": "",
           "displayName": "RegisteredAt",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetSector": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSector",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +742,7 @@
     },
     "reject-governor-verdict": {
       "apiName": "reject-governor-verdict",
-      "description": "Records the governor's rejection of a match proposal when any un-overridable rule is violated.",
+      "description": "Records a REJECTED governor verdict on a match proposal, blocking deal progression.",
       "displayName": "Reject Governor Verdict",
       "operations": [
         {
@@ -679,6 +751,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -774,16 +864,16 @@
           },
           "description": "",
           "displayName": "GovernorVerdict",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "matchScore": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MatchScore",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "proposedAt": {
@@ -795,22 +885,22 @@
           "required": false,
           "typeClasses": []
         },
-        "proposedBuyerId": {
+        "proposedDealValue": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ProposedBuyerId",
+          "displayName": "ProposedDealValue",
           "required": true,
           "typeClasses": []
         },
-        "proposedSellerId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposedSellerId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -837,7 +927,7 @@
     },
     "update-deal-stage": {
       "apiName": "update-deal-stage",
-      "description": "Advances or updates the current pipeline stage for a deal record.",
+      "description": "Advances or updates the current stage of an active deal record.",
       "displayName": "Update Deal Stage",
       "operations": [
         {
@@ -846,6 +936,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -855,30 +954,12 @@
           "required": true,
           "typeClasses": []
         },
-        "currentStage": {
+        "dealStage": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CurrentStage",
-          "required": true,
-          "typeClasses": []
-        },
-        "dealName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DealName",
-          "required": true,
-          "typeClasses": []
-        },
-        "dealValueUsd": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DealValueUsd",
+          "displayName": "DealStage",
           "required": true,
           "typeClasses": []
         },
@@ -927,6 +1008,15 @@
             }
           }
         },
+        "finalDealValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FinalDealValue",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -962,21 +1052,48 @@
             }
           }
         },
-        "isLocked": {
+        "isClosed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsLocked",
-          "required": false,
+          "displayName": "IsClosed",
+          "required": true,
           "typeClasses": []
         },
-        "lastModifiedAt": {
+        "lastStageChangeAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModifiedAt",
+          "displayName": "LastStageChangeAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "openedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OpenedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1005,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ma under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BuyerProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,21 +1233,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "deals",
-          "cardinality": "ONE",
-          "displayName": "deals",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DealRecord.deal-has-buyer.BuyerProfile",
-          "objectTypeApiName": "DealRecord",
+          "apiName": "proposedMatches",
+          "cardinality": "MANY",
+          "displayName": "proposedMatches",
+          "linkTypeRid": "ri.BuyerProfile.buyer-proposed-match.MatchProposal",
+          "objectTypeApiName": "MatchProposal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "buyerProfiles",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "buyerProfiles",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MatchProposal.proposal-pairs-buyer-to-seller.BuyerProfile",
-          "objectTypeApiName": "MatchProposal",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ma-matching-stage-to-repository-anchor.BuyerProfile",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ma-matching-stage-to-canonical-parent.BuyerProfile",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1146,7 +1263,7 @@
         "aliases": [],
         "apiName": "BuyerProfile",
         "datasources": [],
-        "description": "A registered buyer entity with acquisition criteria, appetite signals, and eligibility flags used during matching.",
+        "description": "A registered buyer entity with acquisition criteria, budget constraints, and eligibility flags used in the matching stage.",
         "displayName": "Buyer Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1156,36 +1273,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acquisitionCriteria": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AcquisitionCriteria",
-            "rid": "ri.BuyerProfile.acquisitionCriteria",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "appetiteScore": {
+          "budgetCeiling": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "AppetiteScore",
-            "rid": "ri.BuyerProfile.appetiteScore",
+            "displayName": "BudgetCeiling",
+            "rid": "ri.BuyerProfile.budgetCeiling",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "buyerName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuyerName",
-            "rid": "ri.BuyerProfile.buyerName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BuyerProfile.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1264,12 +1369,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BuyerProfile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "organizationName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrganizationName",
+            "rid": "ri.BuyerProfile.organizationName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RegisteredAt",
             "rid": "ri.BuyerProfile.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BuyerProfile.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSector": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSector",
+            "rid": "ri.BuyerProfile.targetSector",
             "status": {
               "type": "active"
             },
@@ -1310,7 +1463,7 @@
     "DealRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1319,19 +1472,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "buyerProfiles",
-          "cardinality": "MANY",
-          "displayName": "buyerProfiles",
-          "linkTypeRid": "ri.DealRecord.deal-has-buyer.BuyerProfile",
-          "objectTypeApiName": "BuyerProfile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sellerProfiles",
-          "cardinality": "MANY",
-          "displayName": "sellerProfiles",
-          "linkTypeRid": "ri.DealRecord.deal-has-seller.SellerProfile",
-          "objectTypeApiName": "SellerProfile",
+          "apiName": "sourceProposal",
+          "cardinality": "ONE",
+          "displayName": "sourceProposal",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MatchProposal.proposal-became-deal.DealRecord",
+          "objectTypeApiName": "MatchProposal",
           "status": "ACTIVE"
         }
       ],
@@ -1339,7 +1485,7 @@
         "aliases": [],
         "apiName": "DealRecord",
         "datasources": [],
-        "description": "A single M&A deal flowing through the pipeline, carrying the buyer and seller profiles and current stage status.",
+        "description": "An active or completed M&A deal record tracking the lifecycle from proposal through closing.",
         "displayName": "Deal Record",
         "icon": {
           "color": "#2D72D2",
@@ -1349,6 +1495,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DealRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1361,36 +1519,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentStage": {
+          "dealStage": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CurrentStage",
-            "rid": "ri.DealRecord.currentStage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dealName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DealName",
-            "rid": "ri.DealRecord.dealName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dealValueUsd": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DealValueUsd",
-            "rid": "ri.DealRecord.dealValueUsd",
+            "displayName": "DealStage",
+            "rid": "ri.DealRecord.dealStage",
             "status": {
               "type": "active"
             },
@@ -1433,6 +1567,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "finalDealValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FinalDealValue",
+            "rid": "ri.DealRecord.finalDealValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1445,24 +1591,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLocked": {
+          "isClosed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsLocked",
-            "rid": "ri.DealRecord.isLocked",
+            "displayName": "IsClosed",
+            "rid": "ri.DealRecord.isClosed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "lastStageChangeAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.DealRecord.lastModifiedAt",
+            "displayName": "LastStageChangeAt",
+            "rid": "ri.DealRecord.lastStageChangeAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DealRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "openedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OpenedAt",
+            "rid": "ri.DealRecord.openedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DealRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1503,7 +1685,7 @@
     "GovernorRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1512,11 +1694,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "proposals",
-          "cardinality": "ONE",
-          "displayName": "proposals",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MatchProposal.proposal-evaluated-by-rule.GovernorRule",
+          "apiName": "evaluatedProposals",
+          "cardinality": "MANY",
+          "displayName": "evaluatedProposals",
+          "linkTypeRid": "ri.GovernorRule.governor-evaluated-proposal.MatchProposal",
           "objectTypeApiName": "MatchProposal",
           "status": "ACTIVE"
         }
@@ -1525,7 +1706,7 @@
         "aliases": [],
         "apiName": "GovernorRule",
         "datasources": [],
-        "description": "One of the seven un-overridable rules enforced by the independent governor during matching.",
+        "description": "An independent, un-overridable rule enforced by the matching governor to ensure compliance and fairness.",
         "displayName": "Governor Rule",
         "icon": {
           "color": "#2D72D2",
@@ -1535,6 +1716,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorRule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1553,18 +1746,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GovernorRule.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "enforcementOrder": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EnforcementOrder",
-            "rid": "ri.GovernorRule.enforcementOrder",
             "status": {
               "type": "active"
             },
@@ -1607,12 +1788,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUnoverridable": {
+          "isEnforced": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsUnoverridable",
-            "rid": "ri.GovernorRule.isUnoverridable",
+            "displayName": "IsEnforced",
+            "rid": "ri.GovernorRule.isEnforced",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastEvaluatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastEvaluatedAt",
+            "rid": "ri.GovernorRule.lastEvaluatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "overridable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Overridable",
+            "rid": "ri.GovernorRule.overridable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorRule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1677,7 +1906,7 @@
     "MatchProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1686,27 +1915,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "proposals",
-          "cardinality": "MANY",
-          "displayName": "proposals",
-          "linkTypeRid": "ri.MatchProposal.proposal-pairs-buyer-to-seller.BuyerProfile",
+          "apiName": "originatingBuyer",
+          "cardinality": "ONE",
+          "displayName": "originatingBuyer",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BuyerProfile.buyer-proposed-match.MatchProposal",
           "objectTypeApiName": "BuyerProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "proposalsViaProposalPairsSellerToBuyer",
-          "cardinality": "MANY",
-          "displayName": "proposalsViaProposalPairsSellerToBuyer",
-          "linkTypeRid": "ri.MatchProposal.proposal-pairs-seller-to-buyer.SellerProfile",
+          "apiName": "originatingSeller",
+          "cardinality": "ONE",
+          "displayName": "originatingSeller",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SellerProfile.seller-proposed-match.MatchProposal",
           "objectTypeApiName": "SellerProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "evaluatingRules",
-          "cardinality": "MANY",
-          "displayName": "evaluatingRules",
-          "linkTypeRid": "ri.MatchProposal.proposal-evaluated-by-rule.GovernorRule",
+          "apiName": "governingRule",
+          "cardinality": "ONE",
+          "displayName": "governingRule",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GovernorRule.governor-evaluated-proposal.MatchProposal",
           "objectTypeApiName": "GovernorRule",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "resultingDeals",
+          "cardinality": "MANY",
+          "displayName": "resultingDeals",
+          "linkTypeRid": "ri.MatchProposal.proposal-became-deal.DealRecord",
+          "objectTypeApiName": "DealRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingGate",
+          "cardinality": "ONE",
+          "displayName": "governingGate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RolloutGate.gate-controls-proposal.MatchProposal",
+          "objectTypeApiName": "RolloutGate",
           "status": "ACTIVE"
         }
       ],
@@ -1714,7 +1963,7 @@
         "aliases": [],
         "apiName": "MatchProposal",
         "datasources": [],
-        "description": "A proposed pairing of a buyer and seller within a deal, subject to governor approval and staged rollout.",
+        "description": "A proposed pairing of a buyer and seller produced by the matching engine, subject to governor review.",
         "displayName": "Match Proposal",
         "icon": {
           "color": "#2D72D2",
@@ -1724,6 +1973,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MatchProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceScore",
+            "rid": "ri.MatchProposal.confidenceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1796,12 +2069,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matchScore": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MatchScore",
-            "rid": "ri.MatchProposal.matchScore",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MatchProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1820,24 +2093,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposedBuyerId": {
+          "proposedDealValue": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "ProposedBuyerId",
-            "rid": "ri.MatchProposal.proposedBuyerId",
+            "displayName": "ProposedDealValue",
+            "rid": "ri.MatchProposal.proposedDealValue",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposedSellerId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposedSellerId",
-            "rid": "ri.MatchProposal.proposedSellerId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MatchProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1878,19 +2151,28 @@
     "RolloutGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [],
+      "linkTypes": [
+        {
+          "apiName": "controlledProposals",
+          "cardinality": "MANY",
+          "displayName": "controlledProposals",
+          "linkTypeRid": "ri.RolloutGate.gate-controls-proposal.MatchProposal",
+          "objectTypeApiName": "MatchProposal",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
         "aliases": [],
         "apiName": "RolloutGate",
         "datasources": [],
-        "description": "A staged rollout gate controlling whether matching results are released to downstream stages.",
+        "description": "A staged rollout gate controlling the progression of match proposals from validation to execution.",
         "displayName": "Rollout Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1900,12 +2182,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "approvalThreshold": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ApprovalThreshold",
-            "rid": "ri.RolloutGate.approvalThreshold",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RolloutGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ClosedAt",
+            "rid": "ri.RolloutGate.closedAt",
             "status": {
               "type": "active"
             },
@@ -1960,24 +2254,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateName": {
+          "gateStage": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateName",
-            "rid": "ri.RolloutGate.gateName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateStatus",
-            "rid": "ri.RolloutGate.gateStatus",
+            "displayName": "GateStage",
+            "rid": "ri.RolloutGate.gateStage",
             "status": {
               "type": "active"
             },
@@ -1996,24 +2278,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBypassable": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsBypassable",
-            "rid": "ri.RolloutGate.isBypassable",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RolloutGate.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
+          "openedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.RolloutGate.lastEvaluatedAt",
+            "displayName": "OpenedAt",
+            "rid": "ri.RolloutGate.openedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RolloutGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2054,7 +2348,7 @@
     "SellerProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2063,20 +2357,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "deals",
-          "cardinality": "ONE",
-          "displayName": "deals",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DealRecord.deal-has-seller.SellerProfile",
-          "objectTypeApiName": "DealRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sellerProfiles",
-          "cardinality": "ONE",
-          "displayName": "sellerProfiles",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MatchProposal.proposal-pairs-seller-to-buyer.SellerProfile",
+          "apiName": "proposedMatches",
+          "cardinality": "MANY",
+          "displayName": "proposedMatches",
+          "linkTypeRid": "ri.SellerProfile.seller-proposed-match.MatchProposal",
           "objectTypeApiName": "MatchProposal",
           "status": "ACTIVE"
         }
@@ -2085,7 +2369,7 @@
         "aliases": [],
         "apiName": "SellerProfile",
         "datasources": [],
-        "description": "A registered seller entity with listing parameters, valuation range, and disclosure constraints.",
+        "description": "A registered seller entity with business metrics, asking price, and disclosure constraints.",
         "displayName": "Seller Profile",
         "icon": {
           "color": "#2D72D2",
@@ -2095,12 +2379,60 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "askingPrice": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AskingPrice",
+            "rid": "ri.SellerProfile.askingPrice",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SellerProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.SellerProfile.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "disclosureLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisclosureLevel",
+            "rid": "ri.SellerProfile.disclosureLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ebitdaMultiple": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EbitdaMultiple",
+            "rid": "ri.SellerProfile.ebitdaMultiple",
             "status": {
               "type": "active"
             },
@@ -2155,36 +2487,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isListed": {
+          "listedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsListed",
-            "rid": "ri.SellerProfile.isListed",
+            "displayName": "ListedAt",
+            "rid": "ri.SellerProfile.listedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "listingParameters": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ListingParameters",
-            "rid": "ri.SellerProfile.listingParameters",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SellerProfile.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sellerName": {
+          "organizationName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SellerName",
-            "rid": "ri.SellerProfile.sellerName",
+            "displayName": "OrganizationName",
+            "rid": "ri.SellerProfile.organizationName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SellerProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2214,30 +2558,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "valuationRangeHigh": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ValuationRangeHigh",
-            "rid": "ri.SellerProfile.valuationRangeHigh",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "valuationRangeLow": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ValuationRangeLow",
-            "rid": "ri.SellerProfile.valuationRangeLow",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SellerProfile",
@@ -2245,54 +2565,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "maMatchingStageGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "maMatchingStageGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ma-matching-stage-to-repository-anchor.BuyerProfile",
+          "objectTypeApiName": "BuyerProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "maMatchingStageDomainItems",
+          "cardinality": "MANY",
+          "displayName": "maMatchingStageDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ma-matching-stage-to-canonical-parent.BuyerProfile",
+          "objectTypeApiName": "BuyerProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMa",
-    "description": "Governed ontology for the Matching stage of an M&A deal pipeline, modelling buyer-seller pairing, disclosure decisions, and the seven un-overridable governor rules that constrain every match.",
+    "description": "Governed ontology for the Matching stage of an M&A deal pipeline, covering buyer and seller profiles, match proposals, governor rules, rollout gates, and deal records.",
     "displayName": "M&A Matching Stage Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ma-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

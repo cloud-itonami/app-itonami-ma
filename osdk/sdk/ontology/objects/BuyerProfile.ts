@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DealRecord } from './DealRecord.js';
 import type { MatchProposal } from './MatchProposal.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,43 +19,41 @@ import type {
 
 export namespace BuyerProfile {
   export type PropertyKeys =
-    | 'acquisitionCriteria'
-    | 'appetiteScore'
-    | 'buyerName'
+    | 'budgetCeiling'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isEligible'
+    | 'ontologyVerificationState'
+    | 'organizationName'
     | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'targetSector'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly buyerProfiles: $SingleLinkAccessor<MatchProposal>;
-    readonly deals: $SingleLinkAccessor<DealRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly proposedMatches: MatchProposal.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcquisitionCriteria'
+     *   display name: 'BudgetCeiling'
      */
-    readonly acquisitionCriteria: $PropType['string'] | undefined;
+    readonly budgetCeiling: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AppetiteScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appetiteScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BuyerName'
-     */
-    readonly buyerName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +93,33 @@ export namespace BuyerProfile {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrganizationName'
+     */
+    readonly organizationName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSector'
+     */
+    readonly targetSector: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +162,7 @@ export interface BuyerProfile extends $ObjectTypeDefinition {
     strictProps: BuyerProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BuyerProfile';
-    description: 'A registered buyer entity with acquisition criteria, appetite signals, and eligibility flags used during matching.';
+    description: 'A registered buyer entity with acquisition criteria, budget constraints, and eligibility flags used in the matching stage.';
     displayName: 'Buyer Profile';
     icon: {
       type: 'blueprint';
@@ -148,14 +171,15 @@ export interface BuyerProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      buyerProfiles: $ObjectMetadata.Link<MatchProposal, false>;
-      deals: $ObjectMetadata.Link<DealRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      proposedMatches: $ObjectMetadata.Link<MatchProposal, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,21 +188,15 @@ export interface BuyerProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcquisitionCriteria'
+       *   display name: 'BudgetCeiling'
        */
-      acquisitionCriteria: $PropertyDef<'string', 'nullable', 'single'>;
+      budgetCeiling: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AppetiteScore'
+       *   display name: 'CanonicalTargetId'
        */
-      appetiteScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BuyerName'
-       */
-      buyerName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +236,33 @@ export interface BuyerProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrganizationName'
+       */
+      organizationName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSector'
+       */
+      targetSector: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

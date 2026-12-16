@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BuyerProfile } from './BuyerProfile.js';
 import type { SellerProfile } from './SellerProfile.js';
 import type { GovernorRule } from './GovernorRule.js';
+import type { DealRecord } from './DealRecord.js';
+import type { RolloutGate } from './RolloutGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +21,42 @@ import type {
 
 export namespace MatchProposal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'governorVerdict'
-    | 'matchScore'
+    | 'ontologyVerificationState'
     | 'proposedAt'
-    | 'proposedBuyerId'
-    | 'proposedSellerId'
+    | 'proposedDealValue'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evaluatingRules: GovernorRule.ObjectSet;
-    readonly proposals: BuyerProfile.ObjectSet;
-    readonly proposalsViaProposalPairsSellerToBuyer: SellerProfile.ObjectSet;
+    readonly governingGate: $SingleLinkAccessor<RolloutGate>;
+    readonly governingRule: $SingleLinkAccessor<GovernorRule>;
+    readonly originatingBuyer: $SingleLinkAccessor<BuyerProfile>;
+    readonly originatingSeller: $SingleLinkAccessor<SellerProfile>;
+    readonly resultingDeals: DealRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceScore'
+     */
+    readonly confidenceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +96,9 @@ export namespace MatchProposal {
     /**
      *   property status: active
      *
-     *   display name: 'MatchScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly matchScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +108,15 @@ export namespace MatchProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProposedBuyerId'
+     *   display name: 'ProposedDealValue'
      */
-    readonly proposedBuyerId: $PropType['string'] | undefined;
+    readonly proposedDealValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedSellerId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedSellerId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +159,7 @@ export interface MatchProposal extends $ObjectTypeDefinition {
     strictProps: MatchProposal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MatchProposal';
-    description: 'A proposed pairing of a buyer and seller within a deal, subject to governor approval and staged rollout.';
+    description: 'A proposed pairing of a buyer and seller produced by the matching engine, subject to governor review.';
     displayName: 'Match Proposal';
     icon: {
       type: 'blueprint';
@@ -150,20 +168,34 @@ export interface MatchProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatingRules: $ObjectMetadata.Link<GovernorRule, true>;
-      proposals: $ObjectMetadata.Link<BuyerProfile, true>;
-      proposalsViaProposalPairsSellerToBuyer: $ObjectMetadata.Link<SellerProfile, true>;
+      governingGate: $ObjectMetadata.Link<RolloutGate, false>;
+      governingRule: $ObjectMetadata.Link<GovernorRule, false>;
+      originatingBuyer: $ObjectMetadata.Link<BuyerProfile, false>;
+      originatingSeller: $ObjectMetadata.Link<SellerProfile, false>;
+      resultingDeals: $ObjectMetadata.Link<DealRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceScore'
+       */
+      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +235,9 @@ export interface MatchProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatchScore'
+       *   display name: 'OntologyVerificationState'
        */
-      matchScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +247,15 @@ export interface MatchProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposedBuyerId'
+       *   display name: 'ProposedDealValue'
        */
-      proposedBuyerId: $PropertyDef<'string', 'nullable', 'single'>;
+      proposedDealValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedSellerId'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedSellerId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
